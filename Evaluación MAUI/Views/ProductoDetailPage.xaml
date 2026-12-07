@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Evaluación_MAUI.ViewModels"
+             xmlns:models="clr-namespace:Evaluación_MAUI.Models"
+             x:Class="Evaluación_MAUI.Views.ProductoDetailPage"
+             x:DataType="vm:ProductoDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <Border BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="16" Stroke="#E2E8F0">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding Producto.Nombre}" FontSize="20" FontAttributes="Bold" TextColor="#0F172A" />
+                        <Label Text="{Binding Producto.CodigoSKU, StringFormat='SKU: {0}'}" FontSize="13" TextColor="#64748B" />
+                        <Label Text="{Binding Producto.NombreCategoria, StringFormat='Categoría: {0}'}" FontSize="14" TextColor="#334155" />
+                        <Label Text="{Binding Producto.NombreProveedor, StringFormat='Proveedor: {0}'}" FontSize="14" TextColor="#334155" />
+                        <Label Text="{Binding Producto.PrecioUnitario, StringFormat='Precio Unitario: ${0:N0}'}" FontSize="15" FontAttributes="Bold" TextColor="#059669" />
+                        <Label Text="{Binding Producto.StockActual, StringFormat='Stock Disponible: {0} unidades'}" FontSize="16" FontAttributes="Bold" TextColor="#2563EB" />
+                        <Label Text="{Binding Producto.Notas, StringFormat='Notas: {0}'}" FontSize="13" TextColor="#475569" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                            <Button Grid.Column="0"
+                                    Text="Editar Ficha"
+                                    Command="{Binding EditarProductoCommand}"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="8" />
+
+                            <Button Grid.Column="1"
+                                    Text="Eliminar"
+                                    Command="{Binding EliminarProductoCommand}"
+                                    BackgroundColor="#DC2626"
+                                    TextColor="White"
+                                    CornerRadius="8" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="16" Stroke="#CBD5E1">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Registrar Movimiento de Stock" FontSize="16" FontAttributes="Bold" TextColor="#0F172A" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Tipo Movimiento" FontSize="12" TextColor="#475569" />
+                                <Picker ItemsSource="{Binding TiposMovimiento}"
+                                        SelectedItem="{Binding TipoMovimientoSeleccionado, Mode=TwoWay}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Cantidad" FontSize="12" TextColor="#475569" />
+                                <Entry Placeholder="Ej: 5" Keyboard="Numeric" Text="{Binding CantidadMovimientoText, Mode=TwoWay}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label Text="Fecha del Movimiento" FontSize="12" TextColor="#475569" />
+                        <DatePicker Date="{Binding FechaMovimiento, Mode=TwoWay}" />
+
+                        <Entry Placeholder="Observaciones (Ej: Despacho orden #45)"
+                               Text="{Binding ObservacionesMovimiento, Mode=TwoWay}" />
+
+                        <Button Text="Aplicar Movimiento"
+                                Command="{Binding RegistrarMovimientoCommand}"
+                                BackgroundColor="#0F172A"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="8" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Historial de Movimientos" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" />
+
+                <CollectionView ItemsSource="{Binding HistorialMovimientos}" EmptyView="Sin movimientos registrados para este producto.">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MovimientoInventario">
+                            <Border BackgroundColor="White" StrokeShape="RoundRectangle 8" Padding="10" Margin="0,0,0,6" Stroke="#E2E8F0">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding TipoMovimiento}"
+                                           TextColor="{Binding ColorTipo}"
+                                           FontAttributes="Bold" />
+                                    <Label Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding Cantidad, StringFormat='{0} unid.'}"
+                                           FontAttributes="Bold" />
+
+                                    <Label Grid.Row="1" Grid.Column="0"
+                                           Text="{Binding Observaciones}"
+                                           FontSize="12"
+                                           TextColor="#64748B" />
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding FechaMovimiento, StringFormat='{0:dd/MM/yyyy}'}"
+                                           FontSize="12"
+                                           TextColor="#64748B" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#2563EB"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

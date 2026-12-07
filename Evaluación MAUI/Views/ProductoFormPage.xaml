@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Evaluación_MAUI.ViewModels"
+             x:Class="Evaluación_MAUI.Views.ProductoFormPage"
+             x:DataType="vm:ProductoFormViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <Label Text="Código SKU *" FontAttributes="Bold" TextColor="#334155" />
+                <Entry Placeholder="Ej: ELEC-005" Text="{Binding CodigoSKU, Mode=TwoWay}" BackgroundColor="White" />
+
+                <Label Text="Nombre del Producto *" FontAttributes="Bold" TextColor="#334155" />
+                <Entry Placeholder="Ej: Mouse Óptico USB" Text="{Binding Nombre, Mode=TwoWay}" BackgroundColor="White" />
+
+                <Label Text="Categoría *" FontAttributes="Bold" TextColor="#334155" />
+                <Picker Title="Selecciona una categoría"
+                        ItemsSource="{Binding Categorias}"
+                        SelectedItem="{Binding CategoriaSeleccionada, Mode=TwoWay}"
+                        BackgroundColor="White" />
+
+                <Label Text="Proveedor *" FontAttributes="Bold" TextColor="#334155" />
+                <Picker Title="Selecciona un proveedor"
+                        ItemsSource="{Binding Proveedores}"
+                        SelectedItem="{Binding ProveedorSeleccionado, Mode=TwoWay}"
+                        BackgroundColor="White" />
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Precio ($) *" FontAttributes="Bold" FontSize="12" TextColor="#334155" />
+                        <Entry Placeholder="0" Keyboard="Numeric" Text="{Binding PrecioText, Mode=TwoWay}" BackgroundColor="White" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Stock Actual *" FontAttributes="Bold" FontSize="12" TextColor="#334155" />
+                        <Entry Placeholder="0" Keyboard="Numeric" Text="{Binding StockActualText, Mode=TwoWay}" BackgroundColor="White" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="4">
+                        <Label Text="Stock Mín. *" FontAttributes="Bold" FontSize="12" TextColor="#334155" />
+                        <Entry Placeholder="0" Keyboard="Numeric" Text="{Binding StockMinimoText, Mode=TwoWay}" BackgroundColor="White" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center" Margin="0,4">
+                    <Switch IsToggled="{Binding EstaActivo, Mode=TwoWay}" OnColor="#2563EB" />
+                    <Label Text="Producto Activo en Bodega" VerticalOptions="Center" TextColor="#334155" />
+                </HorizontalStackLayout>
+
+                <Label Text="Notas / Especificaciones" FontAttributes="Bold" TextColor="#334155" />
+                <Editor Placeholder="Detalles técnicos o ubicación en pasillo..."
+                        HeightRequest="80"
+                        Text="{Binding Notas, Mode=TwoWay}"
+                        BackgroundColor="White" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,12,0,0">
+                    <Button Grid.Column="0"
+                            Text="Cancelar"
+                            Command="{Binding CancelarCommand}"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="10" />
+
+                    <Button Grid.Column="1"
+                            Text="Guardar Producto"
+                            Command="{Binding SaveProductoCommand}"
+                            BackgroundColor="#059669"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#2563EB"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

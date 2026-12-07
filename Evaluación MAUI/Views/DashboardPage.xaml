@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Evaluación_MAUI.ViewModels"
+             xmlns:models="clr-namespace:Evaluación_MAUI.Models"
+             x:Class="Evaluación_MAUI.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F4F6F9">
+
+    <Grid RowDefinitions="*">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <Label Text="Resumen General de Bodega"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B" />
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                    <Border Grid.Row="0" Grid.Column="0" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="14" Stroke="#E2E8F0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Productos Totales" FontSize="12" TextColor="#64748B" />
+                            <Label Text="{Binding TotalProductos}" FontSize="24" FontAttributes="Bold" TextColor="#0F172A" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#FEF2F2" StrokeShape="RoundRectangle 12" Padding="14" Stroke="#FECACA">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Stock Crítico" FontSize="12" TextColor="#991B1B" />
+                            <Label Text="{Binding ProductosStockCritico}" FontSize="24" FontAttributes="Bold" TextColor="#DC2626" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#ECFDF5" StrokeShape="RoundRectangle 12" Padding="14" Stroke="#A7F3D0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Valor Total Bodega" FontSize="12" TextColor="#065F46" />
+                            <Label Text="{Binding ValorTotalInventario, StringFormat='${0:N0}'}" FontSize="20" FontAttributes="Bold" TextColor="#059669" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" StrokeShape="RoundRectangle 12" Padding="14" Stroke="#E2E8F0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Precio Promedio" FontSize="12" TextColor="#64748B" />
+                            <Label Text="{Binding PrecioPromedioProductos, StringFormat='${0:N0}'}" FontSize="20" FontAttributes="Bold" TextColor="#0F172A" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Grid.Column="0"
+                            Text="Ver Catálogo"
+                            Command="{Binding GoToCatalogoCommand}"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="10"
+                            FontAttributes="Bold" />
+
+                    <Button Grid.Column="1"
+                            Text="+ Nuevo Producto"
+                            Command="{Binding GoToNuevoProductoCommand}"
+                            BackgroundColor="#0F172A"
+                            TextColor="White"
+                            CornerRadius="10"
+                            FontAttributes="Bold" />
+                </Grid>
+
+                <Label Text="Últimos Movimientos Registrados"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       Margin="0,8,0,0" />
+
+                <CollectionView ItemsSource="{Binding UltimosMovimientos}" EmptyView="No hay movimientos recientes.">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MovimientoInventario">
+                            <Border BackgroundColor="White" StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,8" Stroke="#E2E8F0">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding NombreProducto}" FontAttributes="Bold" TextColor="#1E293B" />
+                                    <Label Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding TipoMovimiento}"
+                                           TextColor="{Binding ColorTipo}"
+                                           FontAttributes="Bold" />
+
+                                    <Label Grid.Row="1" Grid.Column="0"
+                                           Text="{Binding Observaciones}"
+                                           FontSize="12"
+                                           TextColor="#64748B" />
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Cantidad, StringFormat='Cant: {0}'}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#334155" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#2563EB"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
